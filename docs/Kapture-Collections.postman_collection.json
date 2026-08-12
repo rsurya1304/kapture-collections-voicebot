@@ -1,0 +1,85 @@
+{
+  "info": {
+    "name": "Kapture Collections Voicebot",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "callId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Verify Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customer_reference\":\"cust_demo_001\",\"verification_value\":\"0426\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/tools/verify-customer"
+      }
+    },
+    {
+      "name": "Log Promise To Pay",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customer_id\":\"cust_demo_001\",\"call_id\":\"{{callId}}\",\"amount\":8499,\"promise_date\":\"2026-08-14\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/tools/log-promise-to-pay"
+      }
+    },
+    {
+      "name": "Send Payment Link",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customer_id\":\"cust_demo_001\",\"call_id\":\"{{callId}}\",\"channel\":\"sms\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/tools/send-payment-link"
+      }
+    },
+    {
+      "name": "Mark Disposition",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customer_id\":\"cust_demo_001\",\"call_id\":\"{{callId}}\",\"disposition\":\"PTP\",\"notes\":\"Demo completed\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/tools/mark-disposition"
+      }
+    },
+    {
+      "name": "Escalate",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customer_id\":\"cust_demo_001\",\"call_id\":\"{{callId}}\",\"reason\":\"Customer requested human agent\"}"
+        },
+        "url": "{{baseUrl}}/api/v1/tools/escalate"
+      }
+    }
+  ]
+}

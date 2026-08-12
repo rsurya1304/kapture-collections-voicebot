@@ -1,0 +1,20 @@
+flowchart TD
+  Customer[Customer] --> Telephony[Phone Call / Telephony]
+  Telephony --> Vapi[Vapi Voice Platform]
+  Vapi --> STT[STT: Deepgram Flux]
+  STT --> LLM[LLM: GPT-4.1 mini]
+  LLM --> TTS[TTS: Vapi Voice Naina V2]
+  TTS --> Maya[Maya Voice Agent]
+  Maya --> Tools[Vapi Custom Tools]
+  Tools --> API[Node.js TypeScript Express API]
+  API --> Boundary{Security Boundary}
+  Boundary --> State[Backend State Machine]
+  State --> Services[Services]
+  Services --> MySQL[(MySQL)]
+  API --> Logs[Structured Logs]
+  Logs --> Monitoring[Monitoring Metrics]
+
+  AuthPending[AUTH_PENDING] --> Verify[verify_customer]
+  Verify --> Authenticated[AUTHENTICATED]
+  Authenticated --> DebtAllowed[Debt Information Allowed]
+  AuthPending -. denied .-> DebtDenied[Debt Information Denied]

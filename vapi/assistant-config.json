@@ -1,0 +1,43 @@
+{
+  "name": "Maya - Kapture Finance Collections",
+  "firstMessage": "Hello, this is Maya calling from Kapture Finance. Am I speaking with Rahul Sharma?",
+  "model": {
+    "provider": "openai",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "temperature": 0.2,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Paste the contents of vapi/system-prompt.md here when creating the assistant."
+      }
+    ],
+    "tools": "{{IMPORT_FROM_vapi/tool-schemas.json}}"
+  },
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "flux-general-multi",
+    "language": "multi"
+  },
+  "voice": {
+    "provider": "vapi",
+    "voiceId": "Naina",
+    "version": 2,
+    "language": "auto"
+  },
+  "server": {
+    "url": "{{BACKEND_BASE_URL}}/api/v1/vapi/webhook",
+    "headers": {
+      "x-vapi-secret": "{{VAPI_SERVER_SECRET}}"
+    }
+  },
+  "endCallPhrases": [
+    "Thank you. Goodbye.",
+    "I will close this call now. Goodbye."
+  ],
+  "silenceTimeoutSeconds": 12,
+  "maxDurationSeconds": 600,
+  "metadata": {
+    "project": "kapture-collections-voicebot",
+    "environment": "demo"
+  }
+}

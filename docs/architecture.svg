@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-label="Kapture collections voicebot architecture">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2b3a42"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #182026; }
+      .box { fill: #f8fafc; stroke: #2b3a42; stroke-width: 2; rx: 8; }
+      .secure { fill: #fff7ed; stroke: #b45309; stroke-width: 2; rx: 8; }
+      .db { fill: #eef2ff; stroke: #3730a3; stroke-width: 2; }
+      .line { stroke: #2b3a42; stroke-width: 2; marker-end: url(#arrow); fill: none; }
+      .deny { stroke: #b91c1c; stroke-width: 2; stroke-dasharray: 8 6; marker-end: url(#arrow); fill: none; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 700; }
+      .small { font-size: 14px; }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="40" y="48" class="title">Kapture Collections Voicebot Architecture</text>
+  <g transform="translate(60 90)">
+    <rect class="box" x="0" y="0" width="180" height="58"/><text class="label" x="90" y="36" text-anchor="middle">Customer</text>
+    <rect class="box" x="230" y="0" width="180" height="58"/><text class="label" x="320" y="36" text-anchor="middle">Telephony</text>
+    <rect class="box" x="460" y="0" width="180" height="58"/><text class="label" x="550" y="36" text-anchor="middle">Vapi</text>
+    <rect class="box" x="690" y="0" width="180" height="58"/><text class="label" x="780" y="36" text-anchor="middle">STT</text><text class="small" x="780" y="53" text-anchor="middle">Deepgram Flux</text>
+    <rect class="box" x="920" y="0" width="180" height="58"/><text class="label" x="1010" y="31" text-anchor="middle">LLM</text><text class="small" x="1010" y="50" text-anchor="middle">GPT-4.1 mini</text>
+    <path class="line" d="M180 29 H230"/><path class="line" d="M410 29 H460"/><path class="line" d="M640 29 H690"/><path class="line" d="M870 29 H920"/>
+
+    <rect class="box" x="920" y="120" width="180" height="58"/><text class="label" x="1010" y="151" text-anchor="middle">TTS</text><text class="small" x="1010" y="169" text-anchor="middle">Naina V2</text>
+    <rect class="box" x="690" y="120" width="180" height="58"/><text class="label" x="780" y="154" text-anchor="middle">Maya Agent</text>
+    <rect class="box" x="460" y="120" width="180" height="58"/><text class="label" x="550" y="154" text-anchor="middle">Custom Tools</text>
+    <rect class="secure" x="230" y="120" width="180" height="58"/><text class="label" x="320" y="145" text-anchor="middle">Node API</text><text class="small" x="320" y="165" text-anchor="middle">Security Boundary</text>
+    <path class="line" d="M1010 58 V120"/><path class="line" d="M920 149 H870"/><path class="line" d="M690 149 H640"/><path class="line" d="M460 149 H410"/>
+
+    <rect class="secure" x="230" y="245" width="180" height="58"/><text class="label" x="320" y="279" text-anchor="middle">State Machine</text>
+    <rect class="box" x="460" y="245" width="180" height="58"/><text class="label" x="550" y="279" text-anchor="middle">Services</text>
+    <ellipse class="db" cx="780" cy="274" rx="90" ry="34"/><text class="label" x="780" y="279" text-anchor="middle">MySQL</text>
+    <rect class="box" x="920" y="245" width="180" height="58"/><text class="label" x="1010" y="269" text-anchor="middle">Logs</text><text class="small" x="1010" y="289" text-anchor="middle">Metrics</text>
+    <path class="line" d="M320 178 V245"/><path class="line" d="M410 274 H460"/><path class="line" d="M640 274 H690"/><path class="line" d="M870 274 H920"/>
+
+    <rect class="secure" x="230" y="390" width="180" height="58"/><text class="label" x="320" y="414" text-anchor="middle">AUTH_PENDING</text><text class="small" x="320" y="435" text-anchor="middle">debt denied</text>
+    <rect class="box" x="460" y="390" width="180" height="58"/><text class="label" x="550" y="425" text-anchor="middle">verify_customer</text>
+    <rect class="secure" x="690" y="390" width="180" height="58"/><text class="label" x="780" y="414" text-anchor="middle">AUTHENTICATED</text><text class="small" x="780" y="435" text-anchor="middle">backend truth</text>
+    <rect class="box" x="920" y="390" width="180" height="58"/><text class="label" x="1010" y="414" text-anchor="middle">Debt Allowed</text><text class="small" x="1010" y="435" text-anchor="middle">minimum disclosure</text>
+    <path class="line" d="M410 419 H460"/><path class="line" d="M640 419 H690"/><path class="line" d="M870 419 H920"/>
+    <path class="deny" d="M320 390 C320 345 190 345 190 420"/><text class="small" x="88" y="423">LLM claim cannot bypass auth</text>
+  </g>
+</svg>

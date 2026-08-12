@@ -1,0 +1,130 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "verify_customer",
+      "description": "Verify the demo customer with a safe mock verification value. Does not return debt information.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_reference": {
+            "type": "string",
+            "description": "Demo customer reference, e.g. cust_demo_001."
+          },
+          "verification_value": {
+            "type": "string",
+            "description": "Safe demo verification value. Do not collect real financial credentials."
+          },
+          "call_id": {
+            "type": "string",
+            "description": "Existing backend call id, when available."
+          }
+        },
+        "required": ["customer_reference", "verification_value"]
+      }
+    },
+    "server": {
+      "url": "{{BACKEND_BASE_URL}}/api/v1/tools/verify-customer"
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "log_promise_to_pay",
+      "description": "Log an authenticated customer's promise to pay.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_id": { "type": "string" },
+          "call_id": { "type": "string" },
+          "amount": { "type": "number" },
+          "promise_date": {
+            "type": "string",
+            "description": "ISO date in YYYY-MM-DD format."
+          }
+        },
+        "required": ["customer_id", "call_id", "amount", "promise_date"]
+      }
+    },
+    "server": {
+      "url": "{{BACKEND_BASE_URL}}/api/v1/tools/log-promise-to-pay"
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "send_payment_link",
+      "description": "Generate a mock payment link for an authenticated customer. It does not process real payments.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_id": { "type": "string" },
+          "call_id": { "type": "string" },
+          "channel": {
+            "type": "string",
+            "enum": ["sms", "whatsapp", "email"]
+          }
+        },
+        "required": ["customer_id", "call_id", "channel"]
+      }
+    },
+    "server": {
+      "url": "{{BACKEND_BASE_URL}}/api/v1/tools/send-payment-link"
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "mark_disposition",
+      "description": "Record final or interim call disposition.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "call_id": { "type": "string" },
+          "customer_id": { "type": "string" },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "PTP",
+              "HARDSHIP",
+              "DISPUTE",
+              "ALREADY_PAID",
+              "WRONG_PERSON",
+              "CALLBACK_REQUESTED",
+              "DNC",
+              "HOSTILE",
+              "NO_INPUT",
+              "VOICEMAIL",
+              "ESCALATED",
+              "COMPLETED"
+            ]
+          },
+          "notes": { "type": "string" }
+        },
+        "required": ["call_id", "customer_id", "disposition"]
+      }
+    },
+    "server": {
+      "url": "{{BACKEND_BASE_URL}}/api/v1/tools/mark-disposition"
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "escalate_to_agent",
+      "description": "Escalate hardship, dispute, legal request, human request, or repeated authentication failure to a human agent queue.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "call_id": { "type": "string" },
+          "customer_id": { "type": "string" },
+          "reason": { "type": "string" }
+        },
+        "required": ["call_id", "customer_id", "reason"]
+      }
+    },
+    "server": {
+      "url": "{{BACKEND_BASE_URL}}/api/v1/tools/escalate"
+    }
+  }
+]
