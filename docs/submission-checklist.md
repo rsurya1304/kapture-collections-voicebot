@@ -28,7 +28,7 @@
 ## Requires External Access
 
 - [ ] MySQL live connection test.
-- [ ] GitHub repository push.
+- [x] GitHub repository created.
 - [ ] Render deployment.
 - [ ] Render health verification.
 - [ ] Vapi assistant creation.
@@ -38,7 +38,7 @@
 
 ## Submit Only After Manual External Steps
 
-- [ ] Real GitHub URL verified.
+- [x] Real GitHub URL verified.
 - [ ] Real Render URL verified.
 - [ ] Real Vapi assistant ID verified.
 - [ ] Real live-call test completed.

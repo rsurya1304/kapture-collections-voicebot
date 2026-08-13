@@ -1,3 +1,5 @@
-NOT AVAILABLE - manual GitHub authentication or remote repository setup required.
+GitHub Repository:
+https://github.com/rsurya1304/kapture-collections-voicebot
 
-Local Git repository is initialized in the parent workspace, but GitHub CLI and GitHub token were not available, and no remote was configured.
+Git remote:
+https://github.com/rsurya1304/kapture-collections-voicebot.git

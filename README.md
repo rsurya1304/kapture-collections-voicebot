@@ -219,7 +219,7 @@ curl https://YOUR_REAL_RENDER_URL/health
 ## Known Limitations
 
 - MySQL integration was prepared but not live-tested locally because MySQL and Docker were unavailable.
-- GitHub push was not completed because GitHub CLI/token/remote were unavailable.
+- GitHub repository: https://github.com/rsurya1304/kapture-collections-voicebot
 - Render deployment was not completed because Render CLI/token/dashboard auth was unavailable.
 - Vapi assistant creation and live calls were not completed because Vapi credentials, phone number, and live call access were unavailable.
 - Payment links are intentionally mock links and do not process money.
