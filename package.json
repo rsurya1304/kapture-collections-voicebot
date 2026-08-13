@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "test": "jest --runInBand",
     "test:coverage": "jest --coverage --runInBand",
-    "seed": "tsx scripts/seed.ts"
+    "seed": "tsx scripts/seed.ts",
+    "db:check": "tsx scripts/db-check.ts"
   },
   "keywords": [
     "voice-ai",

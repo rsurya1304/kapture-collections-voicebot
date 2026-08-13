@@ -10,6 +10,7 @@
 - [x] Five required tools implemented.
 - [x] MySQL schema created.
 - [x] Seed SQL created.
+- [x] MySQL runtime repositories implemented.
 - [x] Vapi prompt created.
 - [x] Vapi tool schemas created.
 - [x] Vapi assistant config prepared.

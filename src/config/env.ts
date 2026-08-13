@@ -11,6 +11,16 @@ const envSchema = z.object({
   MYSQL_DATABASE: z.string().optional().default(""),
   MYSQL_USER: z.string().optional().default(""),
   MYSQL_PASSWORD: z.string().optional().default(""),
+  MYSQL_SSL: z
+    .enum(["true", "false"])
+    .optional()
+    .default("false")
+    .transform((value) => value === "true"),
+  MYSQL_SSL_REJECT_UNAUTHORIZED: z
+    .enum(["true", "false"])
+    .optional()
+    .default("true")
+    .transform((value) => value === "true"),
   DATABASE_URL: z.string().optional().default(""),
   VAPI_API_KEY: z.string().optional().default(""),
   VAPI_ASSISTANT_ID: z.string().optional().default(""),

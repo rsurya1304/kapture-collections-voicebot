@@ -3,7 +3,7 @@
 | Requirement | Implementation |
 | --- | --- |
 | Node.js + TypeScript + Express backend | `src/app.ts`, `src/server.ts` |
-| MySQL database design | `database/schema.sql`, `database/seed.sql` |
+| MySQL database design and runtime access | `database/schema.sql`, `database/seed.sql`, `src/repositories/mysql.repository.ts` |
 | Demo customer Rahul Sharma | `database/seed.sql`, `src/repositories/memoryStore.ts` |
 | Customer authentication | `src/services/customer.service.ts` |
 | No debt before authentication | `src/state/stateMachine.ts`, `tests/security.test.ts` |

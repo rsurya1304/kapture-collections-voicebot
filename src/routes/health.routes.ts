@@ -1,13 +1,20 @@
 import { Router } from "express";
-import { isDatabaseConfigured } from "../config/database";
+import { checkDatabaseConnection, isDatabaseConfigured } from "../config/database";
 
 export const healthRouter = Router();
 
-healthRouter.get("/", (_req, res) => {
+healthRouter.get("/", async (_req, res, next) => {
+  try {
+    const databaseConfigured = isDatabaseConfigured();
+    const databaseConnected = databaseConfigured ? await checkDatabaseConnection() : false;
   res.json({
     status: "ok",
     service: "kapture-collections-voicebot",
     timestamp: new Date().toISOString(),
-    database_configured: isDatabaseConfigured()
+      database_configured: databaseConfigured,
+      database_connected: databaseConnected
   });
+  } catch (error) {
+    next(error);
+  }
 });

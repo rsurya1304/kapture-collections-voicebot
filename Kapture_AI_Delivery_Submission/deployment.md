@@ -31,9 +31,18 @@ Set environment variables:
 - `NODE_ENV=production`
 - `PORT=3000`
 - `DATABASE_URL` or `MYSQL_*`
+- `MYSQL_SSL=true` if the provider requires TLS
+- `MYSQL_SSL_REJECT_UNAUTHORIZED=true`
 - `PAYMENT_BASE_URL`
 - `ALLOWED_ORIGINS`
 - `VAPI_SERVER_SECRET`
+
+Before deploying Vapi against the backend, run:
+
+```bash
+npm run seed
+npm run db:check
+```
 
 ## Verification
 

@@ -14,7 +14,7 @@ Key files:
 - `src/state/stateMachine.ts`: authentication and transition guardrails.
 - `src/tools/`: Vapi tool wrappers.
 - `src/services/`: business logic.
-- `src/repositories/`: in-memory demo repository used by tests.
+- `src/repositories/`: in-memory test repositories and MySQL runtime repositories.
 - `database/schema.sql`: MySQL schema.
 - `database/seed.sql`: safe demo seed data.
 - `vapi/`: system prompt, tool schemas, assistant config, setup notes.
@@ -62,6 +62,8 @@ Required for local API:
 Required for MySQL integration:
 
 - `DATABASE_URL` or `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`
+- `MYSQL_SSL=true` for providers that require TLS
+- `MYSQL_SSL_REJECT_UNAUTHORIZED=true` by default
 
 Required for Vapi live configuration:
 
@@ -93,6 +95,12 @@ Apply schema and seed only after configuring MySQL:
 
 ```bash
 npm run seed
+```
+
+Verify the live MySQL connection and seed data:
+
+```bash
+npm run db:check
 ```
 
 Demo data:
@@ -218,7 +226,7 @@ curl https://YOUR_REAL_RENDER_URL/health
 
 ## Known Limitations
 
-- MySQL integration was prepared but not live-tested locally because MySQL and Docker were unavailable.
+- MySQL runtime repositories are implemented. Live MySQL verification requires a cloud or local MySQL database URL.
 - GitHub repository: https://github.com/rsurya1304/kapture-collections-voicebot
 - Render deployment was not completed because Render CLI/token/dashboard auth was unavailable.
 - Vapi assistant creation and live calls were not completed because Vapi credentials, phone number, and live call access were unavailable.
